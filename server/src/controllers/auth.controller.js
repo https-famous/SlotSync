@@ -60,7 +60,13 @@ export async function me(req, res, next) {
   try {
     const user = await prisma.user.findUnique({
       where: { id: req.user.id },
-      select: { id: true, name: true, email: true, role: true },
+           select: {
+        id: true,
+        name: true,
+        email: true,
+        role: true,
+        business: { select: { id: true, name: true, slug: true } },
+      },
     });
     if (!user) return res.status(401).json({ error: "User not found" });
 

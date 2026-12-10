@@ -3,6 +3,7 @@ import express from "express";
 import cors from "cors";
 import authRoutes from "./routes/auth.routes.js";
 import { errorHandler } from "./middleware/errorHandler.js";
+import businessRoutes from "./routes/business.routes.js";
 
 const app = express();
 
@@ -14,7 +15,7 @@ app.get("/health", (req, res) => {
 });
 
 app.use("/api/auth", authRoutes);
-
+app.use("/api/businesses", businessRoutes);
 app.use(errorHandler);
 
 const port = process.env.PORT || 4000;
