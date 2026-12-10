@@ -20,4 +20,16 @@ model User {
   name         String
   role         Role     @default(client)
   createdAt    DateTime @default(now())
+  business     Business?
+}
+
+model Business {
+  id          String   @id @default(cuid())
+  ownerId     String   @unique
+  owner       User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  name        String
+  slug        String   @unique
+  description String?
+  timezone    String   @default("UTC")
+  createdAt   DateTime @default(now())
 }
