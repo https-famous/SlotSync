@@ -3,10 +3,10 @@ import { Navigate, Outlet } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
 import { clearToken, getToken, useMe } from "../lib/auth";
 
-export default function ProtectedRoute() {
+export default function ProtectedRoute({ requireBusiness = false }) {
   const queryClient = useQueryClient();
   const token = getToken();
-  const { isLoading, isError } = useMe();
+  const { data: me, isLoading, isError } = useMe();
 
   useEffect(() => {
     if (token && isError) {
@@ -18,6 +18,9 @@ export default function ProtectedRoute() {
   if (!token) return <Navigate to="/login" replace />;
   if (isLoading) return <p className="p-8 text-slate-500">Loading…</p>;
   if (isError) return <Navigate to="/login" replace />;
+  if (requireBusiness && !me?.business) {
+    return <Navigate to="/list-your-business" replace />;
+  }
 
   return <Outlet />;
 }

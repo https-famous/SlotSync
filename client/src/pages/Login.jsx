@@ -28,8 +28,9 @@ export default function Login() {
         : { email: form.email, password: form.password };
       const { data } = await api.post(`/auth/${mode}`, body);
       setToken(data.token);
-      queryClient.removeQueries({ queryKey: ["me"] });
-      navigate("/", { replace: true });
+            queryClient.removeQueries({ queryKey: ["me"] });
+      const { data: me } = await api.get("/auth/me");
+      navigate(me.business ? "/dashboard" : "/", { replace: true });
     } catch (err) {
       setError(err.response?.data?.error || "Could not reach the server");
     } finally {

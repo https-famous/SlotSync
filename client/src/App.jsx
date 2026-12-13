@@ -1,14 +1,28 @@
 import { Routes, Route } from "react-router-dom";
 import ProtectedRoute from "./components/ProtectedRoute";
+import ClientLayout from "./components/ClientLayout";
+import AdminLayout from "./components/AdminLayout";
 import Login from "./pages/Login";
 import Home from "./pages/Home";
+import ListBusiness from "./pages/ListBusiness";
+import Dashboard from "./pages/admin/Dashboard";
 
 export default function App() {
   return (
     <Routes>
       <Route path="/login" element={<Login />} />
+
       <Route element={<ProtectedRoute />}>
-        <Route path="/" element={<Home />} />
+        <Route element={<ClientLayout />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/list-your-business" element={<ListBusiness />} />
+        </Route>
+      </Route>
+
+      <Route element={<ProtectedRoute requireBusiness />}>
+        <Route element={<AdminLayout />}>
+          <Route path="/dashboard" element={<Dashboard />} />
+        </Route>
       </Route>
     </Routes>
   );
