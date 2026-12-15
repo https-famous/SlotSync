@@ -6,6 +6,7 @@ import Login from "./pages/Login";
 import Home from "./pages/Home";
 import ListBusiness from "./pages/ListBusiness";
 import Dashboard from "./pages/admin/Dashboard";
+import Services from "./pages/admin/Services";
 
 export default function App() {
   return (
@@ -22,6 +23,7 @@ export default function App() {
       <Route element={<ProtectedRoute requireBusiness />}>
         <Route element={<AdminLayout />}>
           <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/dashboard/services" element={<Services />} />
         </Route>
       </Route>
     </Routes>

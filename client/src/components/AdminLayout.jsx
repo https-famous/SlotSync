@@ -2,7 +2,10 @@ import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
 import { clearToken, useMe } from "../lib/auth";
 
-const links = [{ to: "/dashboard", label: "Overview", end: true }];
+const links = [
+  { to: "/dashboard", label: "Overview", end: true },
+  { to: "/dashboard/services", label: "Services" },
+];
 
 export default function AdminLayout() {
   const { data: me } = useMe();
