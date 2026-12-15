@@ -32,4 +32,28 @@ model Business {
   description String?
   timezone    String   @default("UTC")
   createdAt   DateTime @default(now())
+    services    Service[]
+}
+enum ServiceCategory {
+  haircuts
+  massage
+  coaching
+  consulting
+  other
+}
+
+model Service {
+  id           String          @id @default(cuid())
+  businessId   String
+  business     Business        @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  name         String
+  description  String?
+  category     ServiceCategory
+  durationMin  Int
+  priceCents   Int
+  depositCents Int
+  active       Boolean         @default(true)
+  createdAt    DateTime        @default(now())
+
+  @@index([businessId])
 }
