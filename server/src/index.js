@@ -5,6 +5,7 @@ import authRoutes from "./routes/auth.routes.js";
 import { errorHandler } from "./middleware/errorHandler.js";
 import businessRoutes from "./routes/business.routes.js";
 import serviceRoutes from "./routes/service.routes.js";
+import availabilityRoutes from "./routes/availability.routes.js";
 
 const app = express();
 
@@ -18,6 +19,7 @@ app.get("/health", (req, res) => {
 app.use("/api/auth", authRoutes);
 app.use("/api/businesses", businessRoutes);
 app.use("/api/services", serviceRoutes);
+app.use("/api/availability", availabilityRoutes);
 app.use(errorHandler);
 
 
