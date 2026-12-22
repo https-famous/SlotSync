@@ -5,6 +5,7 @@ import { clearToken, useMe } from "../lib/auth";
 const links = [
   { to: "/dashboard", label: "Overview", end: true },
   { to: "/dashboard/services", label: "Services" },
+  { to: "/dashboard/availability", label: "Availability" },
 ];
 
 export default function AdminLayout() {
