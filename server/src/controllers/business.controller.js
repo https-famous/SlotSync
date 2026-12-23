@@ -56,3 +56,28 @@ export async function createBusiness(req, res, next) {
     next(err);
   }
 }
+export async function getBusinessBySlug(req, res, next) {
+  try {
+    const business = await prisma.business.findUnique({
+      where: { slug: req.params.slug.toLowerCase() },
+      select: {
+        id: true,
+        name: true,
+        slug: true,
+        description: true,
+        timezone: true,
+        services: {
+          where: { active: true },
+          orderBy: { createdAt: "asc" },
+        },
+      },
+    });
+
+    if (!business) {
+      return res.status(404).json({ error: "Business not found" });
+    }
+    res.json(business);
+  } catch (err) {
+    next(err);
+  }
+}

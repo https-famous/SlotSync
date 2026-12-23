@@ -21,6 +21,7 @@ model User {
   role         Role     @default(client)
   createdAt    DateTime @default(now())
   business     Business?
+  bookings Booking[]
 }
 
 model Business {
@@ -34,6 +35,7 @@ model Business {
   createdAt   DateTime @default(now())
   services    Service[]
   availabilityRules AvailabilityRule[]
+  bookings Booking[]
 }
 enum ServiceCategory {
   haircuts
@@ -57,6 +59,7 @@ model Service {
   createdAt    DateTime        @default(now())
 
   @@index([businessId])
+  bookings Booking[]
 }
 model AvailabilityRule {
   id         String   @id @default(cuid())
@@ -67,4 +70,36 @@ model AvailabilityRule {
   endTime    String
 
   @@unique([businessId, dayOfWeek])
+}
+enum BookingStatus {
+  pending
+  confirmed
+  completed
+  cancelled
+  no_show
+  rescheduled
+}
+
+model Booking {
+  id                    String        @id @default(cuid())
+  businessId            String
+  business              Business      @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  serviceId             String
+  service               Service       @relation(fields: [serviceId], references: [id])
+  clientUserId          String
+  clientUser            User          @relation(fields: [clientUserId], references: [id])
+  startAt               DateTime
+  endAt                 DateTime
+  status                BookingStatus @default(pending)
+  stripePaymentIntentId String?
+  manageToken           String        @unique @default(cuid())
+  rescheduledFromId     String?
+  rescheduledFrom       Booking?      @relation("Reschedule", fields: [rescheduledFromId], references: [id])
+  rescheduledTo         Booking[]     @relation("Reschedule")
+  reminderSentAt        DateTime?
+  cancelledAt           DateTime?
+  createdAt             DateTime      @default(now())
+
+  @@index([businessId, startAt])
+  @@index([clientUserId])
 }

@@ -1,5 +1,7 @@
 import { Router } from "express";
 import {
+  listServices,
+  getSlots,
   listMyServices,
   createService,
   updateService,
@@ -8,8 +10,12 @@ import { requireAuth, requireOwner } from "../middleware/auth.middleware.js";
 
 const router = Router();
 
-router.use(requireAuth, requireOwner);
+// Public
+router.get("/", listServices);
+router.get("/:id/slots", getSlots);
 
+// Owner only
+router.use(requireAuth, requireOwner);
 router.get("/mine", listMyServices);
 router.post("/", createService);
 router.patch("/:id", updateService);
