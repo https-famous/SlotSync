@@ -9,6 +9,7 @@ import Dashboard from "./pages/admin/Dashboard";
 import Services from "./pages/admin/Services";
 import Availability from "./pages/admin/Availability";
 import BusinessProfile from "./pages/BusinessProfile";
+import SlotPicker from "./pages/SlotPicker";
 
 export default function App() {
   return (
@@ -20,6 +21,7 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/list-your-business" element={<ListBusiness />} />
           <Route path="/:businessSlug" element={<BusinessProfile />} />
+          <Route path="/:businessSlug/book/:serviceId" element={<SlotPicker />} />
         </Route>
       </Route>
 
@@ -28,7 +30,7 @@ export default function App() {
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/dashboard/services" element={<Services />} />
           <Route path="/dashboard/availability" element={<Availability />} />
-        </Route>
+       </Route>
       </Route>
     </Routes>
   );
